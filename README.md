@@ -10,9 +10,20 @@ app/Models/Post.php:20-23 [method in Post] public function user(): BelongsTo
 
 ## Install
 
+**Scoop**
+
+```console
+scoop bucket add cg-rust https://github.com/jeffersongoncalves/cg-rust
+scoop install cg-rust
+```
+
+**Cargo**
+
 ```console
 cargo install --git https://github.com/jeffersongoncalves/cg-rust
 ```
+
+**Download**: grab the archive for your machine from [Releases](https://github.com/jeffersongoncalves/cg-rust/releases) and put `cg` in a folder on your `PATH`. There are builds for Windows, Linux (static musl) and macOS, on x86_64 and ARM.
 
 To have Claude Code use it, install the [claude-code-cg](https://github.com/jeffersongoncalves/claude-code-cg) plugin.
 
@@ -55,6 +66,8 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo build --release
 ```
+
+Releases: bump `version` in `Cargo.toml`, commit, then push a tag with the same version. The workflow builds every target, publishes the release and updates the Scoop manifest.
 
 ## License
 

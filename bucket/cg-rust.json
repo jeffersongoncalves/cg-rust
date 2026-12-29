@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "description": "Code index for thousands of repos: find definitions and references from the terminal, with no daemon.",
+  "homepage": "https://github.com/jeffersongoncalves/cg-rust",
+  "license": "MIT",
+  "notes": "Installs as `cg`.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/0.1.0/cg-rust-0.1.0-x86_64-pc-windows-msvc.zip",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "arm64": {
+      "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/0.1.0/cg-rust-0.1.0-aarch64-pc-windows-msvc.zip",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "bin": "cg.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/$version/cg-rust-$version-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/$version/cg-rust-$version-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
+}

@@ -9,7 +9,7 @@ repository = "https://github.com/jeffersongoncalves/cg-rust"
 readme = "README.md"
 keywords = ["code-search", "tree-sitter", "index", "php", "cli"]
 categories = ["command-line-utilities"]
-exclude = ["/.github"]
+exclude = ["/bucket", "/.github"]
 
 [[bin]]
 name = "cg"
