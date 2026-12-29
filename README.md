@@ -1,3 +1,5 @@
+![cg-rust](banners/cg-rust.png)
+
 # cg-rust
 
 Find where a symbol is defined and used, in one repo or in every repo on your machine. One native `cg` binary with no daemon, server or container: each command opens a small SQLite file, re-reads only the files that changed, answers and exits.
