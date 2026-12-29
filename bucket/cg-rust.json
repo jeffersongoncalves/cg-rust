@@ -7,11 +7,11 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/0.1.0/cg-rust-0.1.0-x86_64-pc-windows-msvc.zip",
-      "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      "hash": "d8df66c8b5aae2a65ced8eec5aa76d236987c93dc7908bb4dfab3f0a25a2f44a"
     },
     "arm64": {
       "url": "https://github.com/jeffersongoncalves/cg-rust/releases/download/0.1.0/cg-rust-0.1.0-aarch64-pc-windows-msvc.zip",
-      "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      "hash": "0f4f1b7ffeb0edcda02b2450261bfa4949b754a93bd975297e5d5ed07e037cec"
     }
   },
   "bin": "cg.exe",
