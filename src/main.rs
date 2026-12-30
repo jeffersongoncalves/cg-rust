@@ -63,6 +63,12 @@ enum Cmd {
         #[arg(long, value_name = "DIR")]
         under: Option<PathBuf>,
     },
+    /// Update cg to the latest version
+    SelfUpdate {
+        /// Only check for updates without installing
+        #[arg(long)]
+        check: bool,
+    },
 }
 
 fn main() {
@@ -114,6 +120,7 @@ fn run(cmd: Cmd) -> Res<()> {
             Ok(())
         }
         Cmd::Index { under: Some(dir) } => index_under(&clean(&fs::canonicalize(dir)?)),
+        Cmd::SelfUpdate { check } => self_update(check),
     }
 }
 
@@ -516,6 +523,61 @@ fn search(query: &str, all: bool, def: bool, source: bool, limit: usize) -> Res<
     if found.len() > limit {
         println!("... {} more (raise --limit)", found.len() - limit);
     }
+    Ok(())
+}
+
+// ---------------------------------------------------------------- self-update
+
+fn self_update(check: bool) -> Res<()> {
+    let current = env!("CARGO_PKG_VERSION");
+    println!("Current version: {current}");
+    let releases = self_update::backends::github::Update::configure()
+        .repo_owner("jeffersongoncalves")
+        .repo_name("cg-rust")
+        .bin_name("cg")
+        .current_version(current)
+        .build()
+        .and_then(|u| u.get_latest_release())
+        .map_err(|e| format!("failed to fetch latest release from GitHub: {e}"))?;
+    let release = releases
+        .latest()
+        .ok_or("invalid release data from GitHub")?;
+    let latest = release.version().trim_start_matches('v');
+    if !self_update::version::bump_is_greater(current, latest)? {
+        println!("You are already using the latest version.");
+        return Ok(());
+    }
+    println!("A new version is available: {latest}");
+    if check {
+        return Ok(());
+    }
+
+    let ext = if cfg!(windows) { "zip" } else { "tar.gz" };
+    let name = format!("cg-rust-{latest}-{}.{ext}", self_update::get_target());
+    let asset = release
+        .assets()
+        .iter()
+        .find(|a| a.name() == name)
+        .ok_or_else(|| format!("release asset {name} not found in the latest release"))?;
+    let tmp = std::env::temp_dir().join(format!("cg_{}", std::process::id()));
+    fs::create_dir_all(&tmp)?;
+    let replaced = (|| -> Res<()> {
+        println!("Downloading update...");
+        let archive = tmp.join(&name);
+        self_update::Download::from_url(asset.download_url())
+            .request_header("Accept", "application/octet-stream")
+            .download_to(&mut fs::File::create(&archive)?)
+            .map_err(|e| format!("failed to download the update: {e}"))?;
+        let bin = format!("cg{}", std::env::consts::EXE_SUFFIX);
+        self_update::Extract::from_source(&archive)
+            .extract_file(&tmp, &bin)
+            .map_err(|e| format!("failed to extract the update: {e}"))?;
+        self_replace::self_replace(tmp.join(&bin))
+            .map_err(|e| format!("failed to replace the binary: {e}").into())
+    })();
+    let _ = fs::remove_dir_all(&tmp);
+    replaced?;
+    println!("Successfully updated to {latest}.");
     Ok(())
 }
 

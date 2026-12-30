@@ -38,8 +38,11 @@ To have Claude Code use it, install the [claude-code-cg](https://github.com/jeff
 | `cg outline FILE` | Symbols defined in a file |
 | `cg index` | Update the index of the current repo. Optional: the commands above do it themselves |
 | `cg index --under DIR` | Index every Git repo below `DIR`, up to 3 levels deep |
+| `cg self-update` | Replace `cg` with the latest release (`--check` only reports) |
 
 `def` and `refs` also take `--all`, to search every indexed repo, and `--limit N`. `--all` reads each index as it was last saved, without refreshing it.
+
+If you installed with Scoop, update through it instead of `self-update`, so it keeps track of the version.
 
 ## What is indexed
 

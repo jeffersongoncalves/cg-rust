@@ -65,3 +65,12 @@ fn finds_symbols_in_one_repo_and_in_all() {
     assert!(!cg(&root, "shop", &["outline", "missing.php"]).0);
     fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn help_lists_every_command() {
+    let (ok, out) = cg(&std::env::temp_dir(), ".", &["--help"]);
+    assert!(ok, "{out}");
+    for name in ["def", "refs", "outline", "index", "self-update"] {
+        assert!(out.contains(name), "{name}: {out}");
+    }
+}
